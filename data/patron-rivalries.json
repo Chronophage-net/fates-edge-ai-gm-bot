@@ -1,0 +1,56 @@
+{
+  "_license": "Fate's Edge Copyright — © 2024-2026 Nicholas A. Gasper. All rights reserved.",
+  "_generated_by": "tools/extract_patron_rivalries.py",
+  "_source": "ttrpg/reference/patrons/index.tex",
+  "_note": "Cross-Resonance. Carrying Symbols from rival Patrons generates friction. edge_loci are places where one side starts a step better in Position; friction lines are prompts for SB spends. Relationships are symmetric — look a patron up on either side.",
+  "rulings": [
+    {
+      "name": "Position Nudge",
+      "text": "In a home locus, start one step better; in a rival's locus, one step worse."
+    },
+    {
+      "name": "Effect Shade",
+      "text": "Where a Patron dominates, consider an Effect bump; where opposed, consider Limited Effect unless it is paid for."
+    },
+    {
+      "name": "Symbol Interference",
+      "text": "Carrying both sides' Symbols raises the noise: the first rite each scene may mark +1 Obligation, at the GM's call."
+    },
+    {
+      "name": "SB Color",
+      "text": "When spending SB in these matchups, prefer the suit that fits — Hearts for social, Spades for harm and escalation, Clubs for material cost, Diamonds for numinous disturbance."
+    }
+  ],
+  "pairs": [
+    {
+      "patron": "Grimmir",
+      "patron_domains": [],
+      "rival": "Carrion King",
+      "rival_domains": [
+        "Decay",
+        "Renewal"
+      ],
+      "edge_loci": "Rotting groves, compost-heaps, seasonal decay.",
+      "friction": "decay feasts where the wild weeps; renewal becomes carrion; the season turns on itself."
+    },
+    {
+      "patron": "Ikasha",
+      "patron_domains": [],
+      "rival": "Oath of Flame & Light",
+      "rival_domains": [
+        "Dawn",
+        "Vows"
+      ],
+      "edge_loci": "Twilight thresholds, oath-fires, vigil sites.",
+      "friction": "light corners a secret; vow drags shadow forth; escape costs more than silence."
+    },
+    {
+      "patron": "Ikasha",
+      "patron_domains": [],
+      "rival": "The Witness",
+      "rival_domains": [],
+      "edge_loci": "Silent cloisters, shaded rooms, hidden alcoves.",
+      "friction": "hush worsens Position; shadows betray your step; deferred answers arrive with weight."
+    }
+  ]
+}
