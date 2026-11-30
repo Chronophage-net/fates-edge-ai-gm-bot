@@ -720,7 +720,7 @@
       "two_law_tension": "**[4]** Whenever a jurisdictional conflict arises (mallus vs. basilica), players may step Position up by citing the Foedus Stone or an older precedent — but every use adds a tick. When it fills, one side demands exclusive authority. If Witness Fading is at 4+, this timer ticks twice as fast.",
       "border_tension_front": "Once per session, if a deal is struck with a foreign envoy or mixed-blood courtier, advance or start this front.",
       "market_knives": "**[4]** At any Staple Market or Stone Ford, converting a held Diamond into a Market Edge (+1 die to buy/sell rolls) ticks this timer. When full, a rival factor challenges your right to trade — a duel, a bribe demand, or a confiscation.",
-      "feast_bond_blood_owed": "**[3] / [3]** Created by the Treaty-Feast Procedure. While Feast-Bond has segments, both parties are protected from betrayal in that matter. On breach, the breaker immediately takes 1–2 SB and the timer flips to Blood-Owed [3]."
+      "feast_bond_blood_owed": "**[3] / [3]** Created by the Treaty-Feast Procedure. While Feast-Bond has segments, both parties are protected from betrayal in that matter. On breach, the breaker immediately takes 1–2 SB and the timer flips to Blood-Owed [4]."
     },
     "two_law_dial": "**Oak High:** +1 Position when invoking mallus, blood-price, or tribal custom; the first basilica petition starts one step worse. **Marble High:** +1 Effect when citing charters, patents, or Utaran precedent; the first mallus oath starts one step worse. Center the dial by offering a wergild recognized by both sides or hosting a joint moot. If Witness Fading is at 4+, centering requires a sacrifice (a memory, a name, or a drop of blood on the stone).",
     "frontier_diplomacy": "If a Heart card involves a foreign envoy, a federate, or a mixed-blood courtier, treat the first Diamond played in the scene as doubled leverage. If Witness Fading is at 6+, the deal also ticks the timer by 1.",
@@ -731,7 +731,7 @@
       "First Cup (Position): roll a social test; success grants +1 die to bargain, failure grants the host 1 SB.",
       "Bread & Salt (Offer): put one leverage on the table (Diamond or oath-promise). The host matches with an obligation.",
       "Smoke (Complication): the GM reveals a pressure tied to Old Grudges or Two Laws. Resolve it or accept a Rider Clause.",
-      "Knot the Braid: on success, create a Feast-Bond [3] timer. On breach, the breaker takes 1–2 SB and it flips to Blood-Owed [3].",
+      "Knot the Braid: on success, create a Feast-Bond [4] timer. On breach, the breaker takes 1–2 SB and it flips to Blood-Owed [4].",
       "Stone Witness: if the Feast-Bond is sworn at the Foedus Stone, reduce the Witness Fading Timer by 1."
     ],
     "start_of_scene_omens": [
@@ -770,7 +770,7 @@
     "reputation_echoes": [
       "Court-Favored — once per session, downgrade Law Tangle to a minor delay; the next document presented is scrutinized (+1 DV).",
       "Raid-Tested — +1 Position when evading Ykrul or Black Banners; supply lines run 1 segment longer.",
-      "Neutral Broker — +1d with both oak and marble in a treaty scene; any betrayal earns Blood-Owed [2] from both sides.",
+      "Neutral Broker — +1d with both oak and marble in a treaty scene; any betrayal earns Blood-Owed [4] from both sides.",
       "Stone-Marked — gained by renewing the treaty. Once per session, reroll a failed social roll involving a Vilikari or a treaty. The stone will ask for a memory in return."
     ]
   },
@@ -961,10 +961,10 @@
     }
   ],
   "cross_region_hooks": [
-    "**Kahfagia (Lantern-Law):** A Foedus Seal may stand in for a Safe-Conduct along a beaconed lane once. Doing so starts Port Clash [2] in the next harbor touched.",
+    "**Kahfagia (Lantern-Law):** A Foedus Seal may stand in for a Safe-Conduct along a beaconed lane once. Doing so starts Port Clash [4] in the next harbor touched.",
     "**Ecktoria (Imperial Remnants):** An Utaran Patent counts as either Archive Hour (scholars open doors) or Icon License (display symbols) in Ecktorial sites — choose once per session.",
-    "**Aelerian Mountains (Pass & Toll):** A Pass-Ring grants priority at dwarf switchbacks; cashing it to bypass inspection spawns Stone Notice [3].",
-    "**Direwood (Breath & Bells):** Spending Stipend Arrears for levee labor converts one Direwood Clubs draw into a Ward-Salt Diamond for a scene, then begins Names Disputed [3] with bell-wardens.",
+    "**Aelerian Mountains (Pass & Toll):** A Pass-Ring grants priority at dwarf switchbacks; cashing it to bypass inspection spawns Stone Notice [4].",
+    "**Direwood (Breath & Bells):** Spending Stipend Arrears for levee labor converts one Direwood Clubs draw into a Ward-Salt Diamond for a scene, then begins Names Disputed [4] with bell-wardens.",
     "**Acasia (Curse & Tithe):** A Wergild Table accepted by a Curse-touched village also clears one Feud Spark timer, but the Hollow gains +1 Attention.",
     "**Lethai-al Silk Bridges:** A Hostage Treaty can be witnessed by a Lethai-al silk-warden, making it binding across the Crimson Valley. The price is a strand of the treaty-bearer's hair."
   ],

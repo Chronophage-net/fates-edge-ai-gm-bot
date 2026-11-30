@@ -106,7 +106,7 @@
         {
           "cost": 3,
           "name": "Hound Attack",
-          "effect": "A ghost-wolf attacks (Cap 3, Harm 2)."
+          "effect": "A ghost-wolf attacks (TL 3, Harm 2)."
         },
         {
           "cost": 4,
@@ -295,7 +295,7 @@
             },
             {
               "name": "The Hunt Timer",
-              "segments": 12,
+              "segments": 10,
               "current": 0,
               "description": "How close the Huntsman is to catching the party"
             }
@@ -343,7 +343,7 @@
             },
             {
               "name": "The Hunt Timer",
-              "segments": 12,
+              "segments": 10,
               "current": 0
             }
           ],
@@ -381,7 +381,7 @@
             },
             {
               "name": "The Hunt Timer",
-              "segments": 12,
+              "segments": 10,
               "current": 0
             },
             {
@@ -450,7 +450,7 @@
           "timers": [
             {
               "name": "The Hunt Timer",
-              "segments": 12,
+              "segments": 10,
               "current": 0
             },
             {
@@ -665,13 +665,13 @@
     },
     {
       "name": "The Hunt Timer",
-      "segments": 12,
+      "segments": 10,
       "current": 0,
       "description": "How close the Huntsman is to catching the party. Advances each day of travel, plus additional ticks for leaving traces or using magic. When full, the Huntsman corners the party and offers no bargain — only a choice."
     },
     {
       "name": "Threshold Fracture",
-      "segments": 14,
+      "segments": 10,
       "current": 0,
       "description": "How close the war is to breaking reality. Advances when the party takes sides, breaks a bargain, or kills a fae creature. When full, the ninth threshold opens and something enters — something even the King and Queen fear."
     },
