@@ -6505,9 +6505,9 @@
       }
     },
     {
-      "Lampwyrm Archivist (Dragon's Lair)": {
-        "id": "lampwyrm-archivist-dragons-lair",
-        "page": "Lampwyrm_Archivist_(Dragon's_Lair)",
+      "Lampwyrm (Dragon's Lair)": {
+        "id": "lampwyrm-dragons-lair",
+        "page": "Lampwyrm_(Dragon's_Lair)",
         "summary": "A drake that hoards knowledge, not gold. It illuminates lies and hums lullabies of forgotten history.",
         "lore": "The lampwyrm was once a servant of the Lethai-thora, tasked with guarding forbidden knowledge. It still remembers the old protocols—and it still enforces them.",
         "locations": [
@@ -6541,7 +6541,7 @@
           {
             "cost": 2,
             "name": "[TIMER] Protocols engage",
-            "effect": "Start a 4-segment 'Archive Seals' timer. At 4, the archive locks down."
+            "effect": "Start a 4-segment 'Lair Wards' timer. At 4, the lair seals shut."
           }
         ],
         "category": "beast",
@@ -12367,15 +12367,15 @@
       }
     },
     {
-      "Lampwyrm Archivist": {
-        "id": "lampwyrm-archivist",
-        "page": "Lampwyrm_Archivist",
-        "summary": "A hoarding, glowing wyrm that illuminates lies and files away everything it hears.",
-        "lore": "Not a combatant. It has been curating something for a very long time and would like that acknowledged.",
+      "Lampwyrm": {
+        "id": "lampwyrm",
+        "page": "Lampwyrm",
+        "summary": "A hoarding, glowing wyrm that illuminates lies and remembers everything it hears.",
+        "lore": "Not a combatant. It has been guarding something for a very long time and would like that acknowledged.",
         "locations": [
           "Dragon lairs",
           "Territory-sign borderlands",
-          "Libraries and archives"
+          "Old libraries and sealed vaults"
         ],
         "connections": [
           "Dragon's Lair",
@@ -12385,7 +12385,7 @@
         "harm": 1,
         "fatigue": 3,
         "armor": 0,
-        "resolution": "Killing it answers nothing. Snuff its candles respectfully, or gift it an annotation it does not already hold, and it yields what it has been hoarding. Refuse it that courtesy and it goes on illuminating every lie anyone tells for the rest of the scene.",
+        "resolution": "Killing it answers nothing. Snuff its candles respectfully, or gift it a secret it does not already hold, and it yields what it has been hoarding. Refuse it that courtesy and it goes on illuminating every lie anyone tells for the rest of the scene.",
         "sb_spends": [
           {
             "cost": 1,
@@ -12394,8 +12394,8 @@
           },
           {
             "cost": 2,
-            "name": "[MEMORY] Hoard scribbles",
-            "effect": "It produces something the party wrote and discarded, and reads it aloud."
+            "name": "[MEMORY] Hoard secrets",
+            "effect": "It repeats, in the speaker's own voice, something a party member said where they thought no one was listening."
           },
           {
             "cost": 2,
