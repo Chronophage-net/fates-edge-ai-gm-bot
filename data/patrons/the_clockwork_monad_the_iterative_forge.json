@@ -269,13 +269,13 @@
       "Choose a Base Object: Any mundane item (weapon, shield, tool, armor, or a small device like a lantern or lockpick).",
       "Declare the Animus Effect: Choose one from the standard menu, or work with your GM to design a custom effect (should be comparable in power to a Low Rite).",
       "Pay the Cost: Mark +1 Obligation to the Clockwork Monad.",
-      "Roll to Imbue: Roll Wits + Craft for careful construction, or Spirit + Arcana for magical shaping vs. DV set by the infusion's complexity (typically DV 3 for standard infusions, DV 4 for powerful ones). On a success, the infusion takes effect. On a failure, the base object is not infused, but you may try again (costing another Obligation).",
+      "Roll to Imbue: Roll Wits + Craft for careful construction, or Spirit + Arcana for magical shaping vs. DV set by the infusion's complexity (typically DV 3 for standard infusions, DV 4 for powerful ones). On a success, the infusion takes effect. On a Partial, it takes effect but is unstable: take an Animus Scar and gain 1 Boon. On a Miss, the object is not infused and the Obligation stays marked; gain 2 Boons, and you may try again for another Obligation.",
       "Set the Duration: Most infusions last one scene. With your GM's agreement, you can extend the duration to one session by marking +1 additional Obligation (total +2)."
     ],
     "effects": [
       {
         "name": "Reinforced Blade",
-        "effect": "A melee weapon gains +1 die to attack rolls and ignores the Fragile tag. After the scene, the weapon becomes Neglected (–1 die on next use) unless repaired."
+        "effect": "A melee weapon gains +1 die to attack rolls and ignores a Brittle Flaw. After the scene, the weapon becomes Neglected (–1 die on next use) unless repaired."
       },
       {
         "name": "Striking Gear",
@@ -291,7 +291,7 @@
       },
       {
         "name": "Momentary Shield",
-        "effect": "A shield or piece of armor converts the next instance of Harm 1 to Fatigue 1 instead. After that, the shield's strap snaps or the armor's plate loosens (–1 Armor until repaired)."
+        "effect": "A shield or piece of armor converts the next instance of Harm 1 to Fatigue 1 instead. After that, the shield's strap snaps or the armor's plate loosens (its armor Step drops by 1 until repaired)."
       },
       {
         "name": "Glowstone Lens",
@@ -321,12 +321,12 @@
       {
         "name": "Persistent Optimization",
         "xp": 6,
-        "description": "One infusion you create lasts for the entire session instead of one scene, without the +2 Obligation cost. You may have only one persistent infusion active at a time."
+        "description": "One infusion you create lasts for the entire session instead of one scene, without the extra Obligation a session-long infusion normally costs. You may have only one persistent infusion active at a time."
       },
       {
         "name": "Echo of the Iteration",
         "xp": 8,
-        "description": "When an infusion expires, you may immediately create a new infusion on the same base object (or a different one) as a free action, costing +1 Obligation instead of +2. You may chain echoes up to three times per session."
+        "description": "When an infusion expires, you may immediately create a new infusion on the same base object (or a different one) as a free action. The new infusion keeps the old one's duration and costs only +1 Obligation, even if that duration is a session. You may chain echoes up to three times per session."
       },
       {
         "name": "Anathema to Stagnation",
