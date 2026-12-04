@@ -2070,11 +2070,10 @@ function buildStatusSnapshot() {
   // here, a quick campaign-state readout rather than narrative prose.
   const memorySummary = orchestrator?.campaign?.getSummary?.() || null;
 
-  // Obligation totals per Patron. Characters didn't carry a `.patron`
-  // field over the wire until now (see vtt-connected.js's
-  // pushCharactersToServer()) — anything synced before that fix, or a
-  // character with no Patron bond set, is grouped under "Unbound"
-  // rather than silently dropped.
+  // Obligation totals per Patron. Players' sheets arrive with `.patron`
+  // through the socket server's 'character-share' (room.shareCharacters());
+  // a character with no Patron bond, or one from an older roster, is
+  // grouped under "Unbound" rather than silently dropped.
   const obligationByPatron = {};
   for (const c of Object.values(allChars || {})) {
     const patronName = c.patron || 'Unbound';
