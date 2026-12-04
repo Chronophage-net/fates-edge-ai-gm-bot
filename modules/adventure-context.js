@@ -111,8 +111,16 @@ async function getAdhocTimers(context) {
 async function getAdhocTimersForPrompt(context) {
     const data = await getAdhocTimers(context);
     if (!data || !data.timers || data.timers.length === 0) return '';
-    return '\n\nActive Timers (GM-created, tick with [TICK TIMER "Name" N]): ' +
-        data.timers.map(t => `${t.name} ${t.current}/${t.segments}${t.full ? ' (FULL)' : ''}`).join(', ');
+    // Timer Load (SRD): at most three timers run at once; the server shelves
+    // the least pressing one when a fourth starts. Shelved timers keep their
+    // progress but are not ticked unless an established event calls for it.
+    const fmt = t => `${t.name} ${t.current}/${t.segments}${t.full ? ' (FULL)' : ''}`;
+    const running = data.timers.filter(t => t.active !== false);
+    const shelved = data.timers.filter(t => t.active === false);
+    let out = '';
+    if (running.length) out += '\n\nActive Timers (GM-created, tick with [TICK TIMER "Name" N]): ' + running.map(fmt).join(', ');
+    if (shelved.length) out += '\n\nShelved Timers (kept, not in play; do not tick unless an established event calls for it): ' + shelved.map(fmt).join(', ');
+    return out;
 }
 
 async function getState(context) {
