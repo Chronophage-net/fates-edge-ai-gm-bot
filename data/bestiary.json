@@ -3274,6 +3274,418 @@
       }
     },
     {
+      "Apsara (Cloud-Court Dancer)": {
+        "id": "apsara-cloud-court-dancer",
+        "page": "Apsara_(Cloud-Court_Dancer)",
+        "summary": "A dancer of the cloud-court, sent down to break a vow, a penance or a siege.",
+        "lore": "The Dhaharan reading of Mab's courts. Apsaras come down when an ascetic grows too strong or a king too sure of his line, with gandharva musicians nobody hired. A court that has an apsara among its dancers has a guest who will leave.",
+        "locations": [
+          "Dhaharan royal courts",
+          "Temple stairs at festival",
+          "Monsoon cloud-banks"
+        ],
+        "connections": [
+          "The Mistress of the Cloud-Court (Mab)",
+          "The Peacock Throne",
+          "Gandharva marriage"
+        ],
+        "tl": 3,
+        "harm": 2,
+        "fatigue": 3,
+        "armor": 0,
+        "resilience": {
+          "value": 3
+        },
+        "sb_spends": [
+          {
+            "cost": 2,
+            "name": "[SOCIAL] The dance cannot be refused",
+            "effect": "Everyone watching must stop what they are doing; a PC who looks away marks 1 Fatigue."
+          },
+          {
+            "cost": 1,
+            "name": "[CURSE] A vow tested",
+            "effect": "A vow a PC has spoken aloud comes due this scene; keeping it is Desperate."
+          },
+          {
+            "cost": 2,
+            "name": "[SONG] Gandharva music",
+            "effect": "Unseen musicians play; every roll to leave or to fight takes -1 die."
+          }
+        ],
+        "category": "fey"
+      }
+    },
+    {
+      "Yaksha (Banyan Guardian)": {
+        "id": "yaksha-banyan-guardian",
+        "page": "Yaksha_(Banyan_Guardian)",
+        "summary": "A potbellied or terrible guardian of what lies buried under the oldest banyan.",
+        "lore": "Grimmir's courts as Dhaharan villages read them. Yakshas keep treasure, seed and the dead, and they lend rather than give. The temples give their lord a place at the gate and never in the sanctum.",
+        "locations": [
+          "Village banyans of the Nine Kingdoms",
+          "Temple gates",
+          "Buried treasuries"
+        ],
+        "connections": [
+          "The Yaksha of the Banyan (Grimmir)",
+          "The Peacock Throne",
+          "Ancestral Honor"
+        ],
+        "tl": 4,
+        "harm": 3,
+        "fatigue": 3,
+        "armor": 0,
+        "resilience": {
+          "value": 8
+        },
+        "sb_spends": [
+          {
+            "cost": 1,
+            "name": "[BARGAIN] A loan from the roots",
+            "effect": "It lends a Treasure; unpaid by the next harvest, the borrower marks 2 Obligation to Grimmir."
+          },
+          {
+            "cost": 2,
+            "name": "[ENVIRONMENT] The roots close",
+            "effect": "Hanging roots drop and fuse into a cage around one target."
+          },
+          {
+            "cost": 2,
+            "name": "[COMBAT] The weight of the earth",
+            "effect": "It strikes with a fist of packed earth: Harm 3, and the target is knocked prone."
+          }
+        ],
+        "category": "fey"
+      }
+    },
+    {
+      "Yakshi (Palm-Grove Lady)": {
+        "id": "yakshi-palm-grove-lady",
+        "page": "Yakshi_(Palm-Grove_Lady)",
+        "summary": "A woman in white on the night road who asks travelers for lime and betel.",
+        "lore": "The Lady of the Mangroves' court in the Brass Coast palm groves. A traveler who gives a yakshi lime and betel has agreed to something; in the morning there is hair under the palm. An iron nail is the coast's defense, and some hill families have kept a nail-bound yakshi as a wife.",
+        "locations": [
+          "Brass Coast palm groves",
+          "Night roads between hill forts",
+          "Dhaharan village banyans"
+        ],
+        "connections": [
+          "The Lady of the Mangroves (Mab)",
+          "The Tiger of the South Tide (Grimmir)",
+          "The rajas of the hills"
+        ],
+        "tl": 3,
+        "harm": 2,
+        "fatigue": 3,
+        "armor": 0,
+        "resilience": {
+          "value": 3
+        },
+        "sb_spends": [
+          {
+            "cost": 1,
+            "name": "[SOCIAL] Lime and betel",
+            "effect": "She asks a PC for lime and betel; if given, she gains a claim and the PC marks 1 Fatigue each night until it is settled."
+          },
+          {
+            "cost": 2,
+            "name": "[ILLUSION] Night-blooming flowers",
+            "effect": "A heavy scent fills the road; the next roll to resist her becomes Desperate."
+          },
+          {
+            "cost": 2,
+            "name": "[COMBAT] Hair under the palm",
+            "effect": "She strikes from above: Harm 2, and the target is lifted into the fronds."
+          }
+        ],
+        "category": "fey"
+      }
+    },
+    {
+      "Delta Tiger (Uncle)": {
+        "id": "delta-tiger-uncle",
+        "page": "Delta_Tiger_(Uncle)",
+        "summary": "A man-eating tiger of the deep mangrove, said to be the Tiger of the South Tide himself.",
+        "lore": "Grimmir's guise on the Brass Coast keeps the deep channels under the Lady's bargain, and his tigers take those who take too much. In the delta he is called uncle, never tiger, and woodcutters wear masks on the backs of their heads because he will not take a man who is looking at him.",
+        "locations": [
+          "Brass Coast mangrove delta",
+          "Salt pans at night",
+          "Hill forests above the coast"
+        ],
+        "connections": [
+          "The Tiger of the South Tide (Grimmir)",
+          "The Lady of the Mangroves (Mab)",
+          "The Raja's Rebellion"
+        ],
+        "tl": 4,
+        "harm": 3,
+        "fatigue": 3,
+        "armor": 0,
+        "resilience": {
+          "value": 8
+        },
+        "sb_spends": [
+          {
+            "cost": 1,
+            "name": "[AMBUSH] From behind",
+            "effect": "It strikes the PC whose back is unguarded; the first attack ignores Position."
+          },
+          {
+            "cost": 2,
+            "name": "[ENVIRONMENT] The channel narrows",
+            "effect": "The boat grounds in mud; everyone marks 1 Fatigue pushing it free."
+          },
+          {
+            "cost": 2,
+            "name": "[COMBAT] Takes its share",
+            "effect": "Harm 3, and it drags the target toward the trees."
+          }
+        ],
+        "category": "fey"
+      }
+    },
+    {
+      "Khandro (Sky-Goer)": {
+        "id": "khandro-sky-goer",
+        "page": "Khandro_(Sky-Goer)",
+        "summary": "A woman who walks on the wind between the Himadri peaks and teaches by humiliation.",
+        "lore": "The Himadri reading of Mab's courts. The sky-goers hid teachings in rocks, lakes and unborn memories for the ready to find. They laugh at the wrong moment, and the lamas advise laughing with them.",
+        "locations": [
+          "Himadri peaks",
+          "Monastery roofs",
+          "Glacial lakes"
+        ],
+        "connections": [
+          "The Queen of the Sky-Goers (Mab)",
+          "The Lopön",
+          "The lu"
+        ],
+        "tl": 4,
+        "harm": 3,
+        "fatigue": 3,
+        "armor": 0,
+        "resilience": {
+          "value": 8
+        },
+        "sb_spends": [
+          {
+            "cost": 1,
+            "name": "[SOCIAL] The joke",
+            "effect": "It laughs at a PC; unless the PC laughs too, their next roll is Desperate."
+          },
+          {
+            "cost": 2,
+            "name": "[WIND] Walk on the wind",
+            "effect": "It steps off the ridge and is elsewhere; the party loses the next exchange finding it."
+          },
+          {
+            "cost": 2,
+            "name": "[MEMORY] A hidden teaching",
+            "effect": "It plants a teaching in a PC: +1 die to one kind of Lore roll, and it will test that roll later."
+          }
+        ],
+        "category": "fey"
+      }
+    },
+    {
+      "Lu (Spring Serpent)": {
+        "id": "lu-spring-serpent",
+        "page": "Lu_(Spring_Serpent)",
+        "summary": "A serpent-spirit that owns a spring, lake or hot pool and sickens those who foul it.",
+        "lore": "The sky-goers' courtiers under the water. Herders blame them for every sickness downstream of a Karak-Aeler mine. They are paid with milk, medicinal herbs and buried vases of grain and stones.",
+        "locations": [
+          "Himadri springs and hot pools",
+          "Glacial lakes",
+          "Streams below the mines"
+        ],
+        "connections": [
+          "The Queen of the Sky-Goers (Mab)",
+          "The Karak-Aeler",
+          "The Ninth Seal Mine"
+        ],
+        "tl": 2,
+        "harm": 2,
+        "fatigue": 2,
+        "armor": 0,
+        "resilience": {
+          "value": 3
+        },
+        "sb_spends": [
+          {
+            "cost": 1,
+            "name": "[CURSE] Lu-sickness",
+            "effect": "A PC who fouled the water takes -1 die on Body rolls until an offering is made."
+          },
+          {
+            "cost": 2,
+            "name": "[ENVIRONMENT] The spring boils",
+            "effect": "Scalding water floods the pool edge; everyone near it takes Harm 1."
+          }
+        ],
+        "category": "fey"
+      }
+    },
+    {
+      "Huxian (Fox Immortal)": {
+        "id": "huxian-fox-immortal",
+        "page": "Huxian_(Fox_Immortal)",
+        "summary": "A fox that has passed its own examinations and grown a ninth tail.",
+        "lore": "Sihai's reading of Mab's courts. Foxes take the surname Hu and keep no post in the Celestial Bureaucracy. They tutor poor scholars by lamplight, and a household with a fox shrine in the attic prospers for as long as nobody mentions it.",
+        "locations": [
+          "Sihai attics and studies",
+          "Examination halls",
+          "An unmapped mountain"
+        ],
+        "connections": [
+          "Lady Hu (Mab)",
+          "The Censorate",
+          "The Lethai-thora"
+        ],
+        "tl": 4,
+        "harm": 3,
+        "fatigue": 3,
+        "armor": 0,
+        "resilience": {
+          "value": 8
+        },
+        "sb_spends": [
+          {
+            "cost": 1,
+            "name": "[BARGAIN] A season of tutoring",
+            "effect": "+1 die on examination and Lore rolls for a season; then she asks for something only an official can give."
+          },
+          {
+            "cost": 2,
+            "name": "[ILLUSION] A borrowed face",
+            "effect": "It wears the face of someone the party trusts until the scene ends."
+          },
+          {
+            "cost": 2,
+            "name": "[SOCIAL] Unregistered",
+            "effect": "It cannot be audited; a Censorate roll against it automatically fails, and the censor notices who it was with."
+          }
+        ],
+        "category": "fey"
+      }
+    },
+    {
+      "Shanxiao (Mountain Imp)": {
+        "id": "shanxiao-mountain-imp",
+        "page": "Shanxiao_(Mountain_Imp)",
+        "summary": "A small, one-legged, laughing thing that steals salt from travelers' packs.",
+        "lore": "The Unposted Lord of the Mountain's folk. Shanxiao give fevers to anyone who catches them stealing. Bamboo thrown on a fire cracks loudly enough to drive them off, and Sihai's New Year firecrackers are for them.",
+        "locations": [
+          "Sihai mountains beyond the last prefecture",
+          "Mountain inns",
+          "Survey camps"
+        ],
+        "connections": [
+          "The Unposted Lord of the Mountain (Grimmir)"
+        ],
+        "tl": 1,
+        "harm": 1,
+        "fatigue": 2,
+        "armor": 0,
+        "resilience": {
+          "value": 3
+        },
+        "sb_spends": [
+          {
+            "cost": 1,
+            "name": "[TRAP] Salt gone",
+            "effect": "The party loses 1 Supply overnight."
+          },
+          {
+            "cost": 2,
+            "name": "[CURSE] Caught at it",
+            "effect": "The PC who catches one takes a fever: 1 Fatigue that cannot be cleared until they leave the mountain."
+          }
+        ],
+        "category": "fey"
+      }
+    },
+    {
+      "Kappa (River Imp)": {
+        "id": "kappa-river-imp",
+        "page": "Kappa_(River_Imp)",
+        "summary": "A water-imp of fords and ponds with a hollow of water on its head.",
+        "lore": "The Great Tengu's lowland cousins, who hold the fords for him. A kappa must return a bow, and when it does, the water spills from its head and its strength with it.",
+        "locations": [
+          "Nihori fords and ponds",
+          "Rice-field ditches",
+          "Shrine pools"
+        ],
+        "connections": [
+          "The Great Tengu (Grimmir)",
+          "Nihori shrines"
+        ],
+        "tl": 2,
+        "harm": 2,
+        "fatigue": 2,
+        "armor": 0,
+        "resilience": {
+          "value": 3
+        },
+        "sb_spends": [
+          {
+            "cost": 1,
+            "name": "[BARGAIN] The toll",
+            "effect": "It demands a cucumber, a bow or a memory to cross."
+          },
+          {
+            "cost": 2,
+            "name": "[COMBAT] Drag under",
+            "effect": "It grapples a PC into the water: Harm 2, and they cannot act until they break free."
+          }
+        ],
+        "category": "fey"
+      }
+    },
+    {
+      "Kinnari (Bird-Dancer)": {
+        "id": "kinnari-bird-dancer",
+        "page": "Kinnari_(Bird-Dancer)",
+        "summary": "A bird-woman from the forests beyond the terraces who sings in two voices.",
+        "lore": "The kinnari dance at the Naga Queen's court. A hunter once hid a kinnari's wings and she married a prince; the river ports tell the story whenever anyone takes something foreign and makes it their own. She found her wings in the end.",
+        "locations": [
+          "Ayokha forests beyond the terraces",
+          "The Naga Queen's court",
+          "Temple festivals"
+        ],
+        "connections": [
+          "The Naga Queen beneath the Sona (Mab)",
+          "The God-King",
+          "The astrologer's office"
+        ],
+        "tl": 3,
+        "harm": 2,
+        "fatigue": 3,
+        "armor": 0,
+        "resilience": {
+          "value": 3
+        },
+        "sb_spends": [
+          {
+            "cost": 1,
+            "name": "[SONG] Two voices",
+            "effect": "Its song makes every listener forget the last hour unless they mark 1 Fatigue."
+          },
+          {
+            "cost": 2,
+            "name": "[WIND] Takes wing",
+            "effect": "It lifts away with something or someone; pursuit is Desperate."
+          },
+          {
+            "cost": 2,
+            "name": "[SOCIAL] The hidden wings",
+            "effect": "It asks the party where its wings are hidden; lying to it ticks Rain's Due by 1."
+          }
+        ],
+        "category": "fey"
+      }
+    },
+    {
       "Dragon (High Wyrm)": {
         "id": "dragon-high-wyrm",
         "page": "Dragon_(High_Wyrm)",
@@ -4212,17 +4624,17 @@
       "Kitsune (Nine-Tailed Fox)": {
         "id": "kitsune-nine-tailed-fox",
         "page": "Kitsune_(Nine-Tailed_Fox)",
-        "summary": "A cunning fox spirit with the power of illusion and transformation. Found in the eastern realms.",
-        "lore": "The kitsune serve as messengers between the mortal world and the Celestial Bureaucracy. Each tail is a century of wisdom; the greatest have nine tails and speak with the authority of the gods.",
+        "summary": "A fox spirit of Nihori with the power of illusion and transformation, serving the shrines, the Sea Palace, or both.",
+        "lore": "The white foxes at Nihori's shrine gates are messengers of the rice kami. Other foxes belong to the Princess of the Sea Palace (Mab) and wear women's faces in the port towns; some serve both, which the shrines dislike. Each tail is a century; the greatest have nine. Sihai's fox immortals are their cousins (see Huxian).",
         "locations": [
-          "Sihai shrines",
-          "Nihori temples",
-          "Ayokha riverbanks"
+          "Nihori shrines",
+          "Nihori port towns",
+          "Rice fields at dusk"
         ],
         "connections": [
+          "The Princess of the Sea Palace (Mab)",
           "Inaea",
-          "The Celestial Bureaucracy",
-          "The Lethai-thora"
+          "Nihori shrines"
         ],
         "tl": 3,
         "harm": 2,
@@ -4248,7 +4660,7 @@
             "effect": "It assumes the face of someone a PC trusts."
           }
         ],
-        "category": "beast",
+        "category": "fey",
         "_migration": {
           "schemaVersion": 2,
           "autoGenerated": {
@@ -4263,13 +4675,14 @@
         "id": "naga-serpent-sovereign",
         "page": "Naga_(Serpent_Sovereign)",
         "summary": "A serpent-like being of divine ancestry, dwelling in rivers and deep pools. Judges of the waters.",
-        "lore": "The naga are the children of Benzaiten, the river of words. They judge oaths sworn over water and punish those who pollute the streams. Their gaze is said to reveal all lies.",
+        "lore": "The naga are the children of Benzaiten, the river of words. They judge oaths sworn over water and punish those who pollute the streams. In Ayokha they are the Naga Queen's court (Mab): many-headed guardians of the temple stairs, and the God-King's own ancestors. The Serpent Nat of the river tables is one of them, mistaken for a nat.",
         "locations": [
           "Ayokha rivers",
           "Sekogo groves",
           "Dhaharan estuaries"
         ],
         "connections": [
+          "The Naga Queen beneath the Sona (Mab)",
           "Benzaiten",
           "The Lethai-ar",
           "The Ukwe"
@@ -4298,7 +4711,7 @@
             "effect": "Start a 4-segment 'River Rises' timer. At 4, the water reaches the neck."
           }
         ],
-        "category": "beast",
+        "category": "fey",
         "_migration": {
           "schemaVersion": 2,
           "autoGenerated": {
@@ -4499,15 +4912,16 @@
         "id": "tengu-mountain-hawk",
         "page": "Tengu_(Mountain_Hawk)",
         "summary": "A proud, winged creature of the high passes. Master of the sword and the riddle.",
-        "lore": "The tengu are the guardians of the mountain shrines. They challenge travelers to duels of wit and steel, and they teach the most worthy the secrets of the old ways.",
+        "lore": "The tengu hold the cedar forests above Nihori's shrines, and the greatest of them, the Great Tengu (Grimmir), teaches the sword at night to the proud. They challenge travelers to duels of wit and steel; a tengu-taught duelist fights brilliantly and cannot bear to lose.",
         "locations": [
-          "Nihori mountains",
-          "Sihai peaks",
-          "Pereshi highlands"
+          "Nihori cedar peaks",
+          "Mountain shrines",
+          "Duel-school grounds at night"
         ],
         "connections": [
+          "The Great Tengu (Grimmir)",
           "The Traveler",
-          "The Wilds"
+          "Nihori duel-schools"
         ],
         "tl": 3,
         "harm": 2,
@@ -4528,7 +4942,7 @@
             "effect": "It summons a flock of wind-crows to harass the party."
           }
         ],
-        "category": "humanoid",
+        "category": "fey",
         "_migration": {
           "schemaVersion": 2,
           "autoGenerated": {
