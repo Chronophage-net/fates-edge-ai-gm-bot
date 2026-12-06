@@ -176,7 +176,7 @@ function transformRegionData(raw) {
       if (card.mechanical_hook) meaning += ` [Mechanic: ${card.mechanical_hook}]`;
       if (card.what_they_carry) meaning += ` [Carries: ${card.what_they_carry}]`;
       if (card.what_they_ask) meaning += ` [Asks: ${card.what_they_ask}]`;
-      if (card.debt) meaning += ` [Debt: ${card.debt}]`;
+      if (card.debt) meaning += ` [Bound by: ${card.debt}]`;
       if (card.price) meaning += ` [Price: ${card.price}]`;
       if (card.curse_cost) meaning += ` [Cost: ${card.curse_cost}]`;
       transformed[suit][rank] = meaning;
