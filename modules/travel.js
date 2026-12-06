@@ -21,9 +21,9 @@
  *                            polity's papers, escorts, or rights actually
  *                            gate the route (often the destination, but
  *                            not always).
- *   The highest-ranked card among the four sets the leg's timer (2-5 -> 4
- *   segments, 6-10 -> 6, J/Q/K -> 8, A -> 10). An Ace draws the Hollow's
- *   attention (+1 SB for the GM).
+ *   The Club sets that leg's timer (2-5 -> 4 segments, 6-10 -> 6,
+ *   J/Q/K -> 8, A -> 10); the highest card sets the leg's theme. An Ace
+ *   draws the Hollow's attention (+1 SB for the GM).
  *
  * Named "Worked Itineraries" are scripted leg-by-leg (region ids match
  * data/regions/*.json filename stems, same as world-manager.js/deck.js
@@ -177,7 +177,7 @@ async function generateLeg(suitDecks, sources, legIndex) {
         if (ra !== rb) return ra > rb ? a : b;
         return (SUIT_ORDER[a.suit] || 0) > (SUIT_ORDER[b.suit] || 0) ? a : b;
     });
-    const timerSegments = getTimerSizeFromRank(highest.rank);
+    const timerSegments = getTimerSizeFromRank(club.rank);
 
     const aces = cards.filter(c => c.rank === 'A');
     let aceEffect = null;
@@ -191,7 +191,8 @@ async function generateLeg(suitDecks, sources, legIndex) {
         cards: { spade, heart, club, diamond },
         place, actor, pressure, leverage,
         timerSegments,
-        timerCard: deck.cardDisplay(highest),
+        timerCard: `${club.rank} of Clubs`,
+        themeCard: deck.cardDisplay(highest),
         aceEffect,
         aceCount: aces.length,
         spadeSource: displayRegionName(sources.spadeId, sources.spadeData),
@@ -202,12 +203,15 @@ async function generateLeg(suitDecks, sources, legIndex) {
 }
 
 function formatLeg(leg, idx) {
-    let out = `**${leg.legLabel}** — Timer: ${leg.timerSegments} segments (${leg.timerCard})\n`;
+    const label = leg.legLabel || `Leg ${idx + 1}`;
+    let out = `**${label}** — Travel Timer: Club ${leg.cards.club.rank} → ${leg.timerSegments} segments\n`;
+    out += `Cards: ${deck.cardDisplay(leg.cards.spade)}; ${deck.cardDisplay(leg.cards.heart)}; ${deck.cardDisplay(leg.cards.club)}; ${deck.cardDisplay(leg.cards.diamond)}. Theme: ${leg.themeCard}.\n`;
     if (leg.legFlavor) out += `_${leg.legFlavor}_\n`;
     out += `♠ Place (${leg.spadeSource}): ${leg.place}\n`;
     out += `♥ Actor (${leg.heartSource}): ${leg.actor}\n`;
     out += `♣ Pressure (${leg.clubSource}): ${leg.pressure}\n`;
     out += `♦ Leverage (${leg.diamondSource}): ${leg.leverage}\n`;
+    out += `At the table: give the Actor a want, an offer, and an ask; ordinary or unaware people are valid. Choose a pressure mode and a fiction-led consequence for a miss. If a track is named, show its start, trigger, next effect, and rules reference.\n`;
     if (leg.aceEffect) {
         out += `🃏 **The Hollow's Attention** (GM +${leg.aceCount} SB): ${leg.aceEffect.emoji || ''} ${leg.aceEffect.text}\n`;
     }
@@ -237,19 +241,17 @@ async function generateJourney(startId, destId, numLegs, { policed = false, gate
     };
 
     const legs = [];
-    let totalTimer = 0;
     const aceEffects = [];
     for (let i = 0; i < numLegs; i++) {
         const leg = await generateLeg(suitDecks, sources, i);
         legs.push(leg);
-        totalTimer += leg.timerSegments;
         if (leg.aceEffect) aceEffects.push(leg.aceEffect);
     }
 
     return {
         kind: 'freeform',
         startId, destId, numLegs, legs,
-        totalSegments: Math.min(totalTimer, 10),
+        legTimers: legs.map(leg => leg.timerSegments),
         policed, gatewayId: diamondId,
         aceEffects,
         startName: displayRegionName(startId, null),
@@ -273,7 +275,6 @@ async function generateItineraryJourney(itineraryKey) {
 
     const suitDecks = makeSuitDecks();
     const legs = [];
-    let totalTimer = 0;
     const aceEffects = [];
 
     for (let i = 0; i < itinerary.legs.length; i++) {
@@ -291,7 +292,6 @@ async function generateItineraryJourney(itineraryKey) {
         };
         const leg = await generateLeg(suitDecks, sources, i);
         legs.push(leg);
-        totalTimer += leg.timerSegments;
         if (leg.aceEffect) aceEffects.push(leg.aceEffect);
     }
 
@@ -300,7 +300,7 @@ async function generateItineraryJourney(itineraryKey) {
         itineraryKey: itinerary.key,
         itineraryName: itinerary.name,
         legs,
-        totalSegments: Math.min(totalTimer, 10),
+        legTimers: legs.map(leg => leg.timerSegments),
         aceEffects,
         startId: itinerary.legs[0].spade,
         destId: itinerary.legs[itinerary.legs.length - 1].spade
@@ -467,13 +467,13 @@ async function handleTravelCommand(sender, args, context) {
         });
         if (journey.error) return `❌ ${journey.error}`;
 
-        const header = `🗺️ **Journey: ${journey.startName} → ${journey.destName}** (${numLegs} leg${numLegs > 1 ? 's' : ''}, ${journey.totalSegments}-segment total timer)`;
+        const header = `🗺️ **Journey: ${journey.startName} → ${journey.destName}** (${numLegs} leg${numLegs > 1 ? 's' : ''}; separate leg timers: ${journey.legTimers.join(' / ')} segments)`;
         const body = journey.legs.map(formatLeg).join('\n');
-        const summary = `${header}\n\n${body}`;
+        const summary = `${header}\nKeep one route motif across legs; vary the pressure and the kind of Actor from scene to scene.\n\n${body}`;
 
         pushHistory(orchestrator, { kind: 'freeform', from: journey.startName, to: journey.destName, legs: numLegs });
         logJourneyToSession(context, journey,
-            `The party travels from ${journey.startName} to ${journey.destName} (${numLegs} legs, timer ${journey.totalSegments}).${journey.aceEffects.length ? ' The Hollow took notice along the way.' : ''}`,
+            `The party travels from ${journey.startName} to ${journey.destName} (${numLegs} legs; separate leg timers ${journey.legTimers.join(', ')}).${journey.aceEffects.length ? ' The Hollow took notice along the way.' : ''}`,
             { updateRegion: destId });
         await saveCampaign();
 
@@ -492,7 +492,7 @@ async function handleTravelCommand(sender, args, context) {
         const journey = await generateItineraryJourney(itinerary.key);
         if (journey.error) return `❌ ${journey.error}`;
 
-        const header = `🗒️ **Worked Itinerary: ${journey.itineraryName}** (${journey.legs.length} legs, ${journey.totalSegments}-segment total timer)`;
+        const header = `🗒️ **Worked Itinerary: ${journey.itineraryName}** (${journey.legs.length} legs; separate leg timers: ${journey.legTimers.join(' / ')} segments)`;
         const body = journey.legs.map(formatLeg).join('\n');
         const destData = orchestrator.world.getRegion(journey.destId);
         const destName = displayRegionName(journey.destId, destData);
@@ -503,7 +503,7 @@ async function handleTravelCommand(sender, args, context) {
             { updateRegion: journey.destId });
         await saveCampaign();
 
-        return `${header}\n\n${body}\n\n📍 Arrived — region set to **${destName}**.`;
+        return `${header}\nKeep one route motif across legs; vary the pressure and the kind of Actor from scene to scene.\n\n${body}\n📍 Arrived — region set to **${destName}**.`;
     }
 
     // ─── Traveler's Spread ──────────────────────────────────────
