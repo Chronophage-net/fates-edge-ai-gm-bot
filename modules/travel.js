@@ -22,8 +22,9 @@
  *                            gate the route (often the destination, but
  *                            not always).
  *   The Club sets that leg's timer (2-5 -> 4 segments, 6-10 -> 6,
- *   J/Q/K -> 8, A -> 10); the highest card sets the leg's theme. An Ace
- *   draws the Hollow's attention (+1 SB for the GM).
+ *   J/Q/K -> 8, A -> 10); the highest card sets the leg's theme. The Ace
+ *   of Clubs summons the Hollow; Theona's Ace of Spades and the
+ *   Ways Between's Ace of Hearts are regional variants. Other Aces are omens.
  *
  * Named "Worked Itineraries" are scripted leg-by-leg (region ids match
  * data/regions/*.json filename stems, same as world-manager.js/deck.js
@@ -180,6 +181,9 @@ async function generateLeg(suitDecks, sources, legIndex) {
     const timerSegments = getTimerSizeFromRank(club.rank);
 
     const aces = cards.filter(c => c.rank === 'A');
+    const hollowSummons = aces.filter(card => card.suit === 'Clubs'
+        || (card.suit === 'Spades' && /theona/i.test(sources.spadeId || ''))
+        || (card.suit === 'Hearts' && /ways.?between/i.test(sources.spadeId || ''))).length;
     let aceEffect = null;
     if (aces.length > 0) {
         aceEffect = deck.getAceEffect(sources.spadeId, aces[0], sources.spadeData);
@@ -192,9 +196,10 @@ async function generateLeg(suitDecks, sources, legIndex) {
         place, actor, pressure, leverage,
         timerSegments,
         timerCard: `${club.rank} of Clubs`,
-        themeCard: deck.cardDisplay(highest),
+        themeCard: `${{ Spades: 'Place', Hearts: 'Actor', Clubs: 'Pressure', Diamonds: 'Leverage' }[highest.suit]} (highest card ${deck.cardDisplay(highest)})`,
         aceEffect,
         aceCount: aces.length,
+        hollowSummons,
         spadeSource: displayRegionName(sources.spadeId, sources.spadeData),
         heartSource: displayRegionName(sources.heartId, sources.heartData),
         clubSource: displayRegionName(sources.clubId, sources.clubData),
@@ -213,7 +218,8 @@ function formatLeg(leg, idx) {
     out += `♦ Leverage (${leg.diamondSource}): ${leg.leverage}\n`;
     out += `At the table: give the Actor a want, an offer, and an ask; ordinary or unaware people are valid. Choose a pressure mode and a fiction-led consequence for a miss. If a track is named, show its start, trigger, next effect, and rules reference.\n`;
     if (leg.aceEffect) {
-        out += `🃏 **The Hollow's Attention** (GM +${leg.aceCount} SB): ${leg.aceEffect.emoji || ''} ${leg.aceEffect.text}\n`;
+        out += `**Regional Ace omen:** ${leg.aceEffect.emoji || ''} ${leg.aceEffect.text}\n`;
+        if (leg.hollowSummons) out += `♣ **The Hollow is summoned** (GM +${leg.hollowSummons} SB).\n`;
     }
     return out;
 }
@@ -327,7 +333,11 @@ async function generateTravelersSpread(regionId) {
     const aceCard = cards.find(c => c.card.rank === 'A');
     const aceEffect = aceCard ? deck.getAceEffect(regionId, aceCard.card, data) : null;
 
-    return { regionId, cards, aceEffect };
+    const hollowSummons = cards.filter(({ card }) => card.rank === 'A'
+        && (card.suit === 'Clubs'
+            || (card.suit === 'Spades' && /theona/i.test(regionId || ''))
+            || (card.suit === 'Hearts' && /ways.?between/i.test(regionId || '')))).length;
+    return { regionId, cards, aceEffect, hollowSummons };
 }
 
 // ============================================================
@@ -473,7 +483,7 @@ async function handleTravelCommand(sender, args, context) {
 
         pushHistory(orchestrator, { kind: 'freeform', from: journey.startName, to: journey.destName, legs: numLegs });
         logJourneyToSession(context, journey,
-            `The party travels from ${journey.startName} to ${journey.destName} (${numLegs} legs; separate leg timers ${journey.legTimers.join(', ')}).${journey.aceEffects.length ? ' The Hollow took notice along the way.' : ''}`,
+            `The party travels from ${journey.startName} to ${journey.destName} (${numLegs} legs; separate leg timers ${journey.legTimers.join(', ')}).${journey.aceEffects.length ? ' A regional Ace omen appeared along the way.' : ''}`,
             { updateRegion: destId });
         await saveCampaign();
 
@@ -499,7 +509,7 @@ async function handleTravelCommand(sender, args, context) {
 
         pushHistory(orchestrator, { kind: 'itinerary', name: journey.itineraryName, legs: journey.legs.length });
         logJourneyToSession(context, journey,
-            `The party follows the "${journey.itineraryName}" itinerary and arrives in ${destName}.${journey.aceEffects.length ? ' The Hollow took notice along the way.' : ''}`,
+            `The party follows the "${journey.itineraryName}" itinerary and arrives in ${destName}.${journey.aceEffects.length ? ' A regional Ace omen appeared along the way.' : ''}`,
             { updateRegion: journey.destId });
         await saveCampaign();
 
@@ -517,7 +527,8 @@ async function handleTravelCommand(sender, args, context) {
             out += `\n**${c.position.label}** — _${c.position.prompt}_\n${deck.cardDisplay(c.card)}: ${c.meaning}\n`;
         }
         if (reading.aceEffect) {
-            out += `\n🃏 **The Hollow's Attention** (GM +1 SB): ${reading.aceEffect.emoji || ''} ${reading.aceEffect.text}`;
+            out += `\n**Regional Ace omen:** ${reading.aceEffect.emoji || ''} ${reading.aceEffect.text}`;
+            if (reading.hollowSummons) out += `\n♣ **The Hollow is summoned** (GM +${reading.hollowSummons} SB).`;
         }
         return out;
     }

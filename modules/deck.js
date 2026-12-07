@@ -52,7 +52,7 @@ const CROWN_POSITIONS = [
 // Ace Effects (region-specific, fallback)
 const ACE_EFFECTS = {
   generic: [
-    { emoji: '👻', text: 'The Hollow takes notice. A pale figure watches from the corner of your eye.' },
+    { emoji: '👻', text: 'A pale figure watches from the corner of your eye; it is gone when you turn.' },
     { emoji: '🔔', text: 'A bell rings without being struck. The ninth chime is silent.' },
     { emoji: '🌫️', text: 'Mist rolls in, carrying whispers of a debt unpaid.' },
     { emoji: '🕯️', text: 'A candle gutters and relights itself, burning blue.' },
@@ -98,7 +98,7 @@ const ACE_EFFECTS = {
     { emoji: '🕊️', text: 'A fae courtier offers a gift. Accepting may cost more than you know.' }
   ],
   aelaerem: [
-    { emoji: '🍎', text: 'The Hollow walks. The ninth cup is poured.' },
+    { emoji: '🍎', text: 'A ninth cup appears on the table, though no one remembers pouring it.' },
     { emoji: '🐦', text: 'The watch-geese fall silent. Someone is coming.' },
     { emoji: '🌾', text: 'The scarecrow turns to face you. It knows your name.' }
   ],
