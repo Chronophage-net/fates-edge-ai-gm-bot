@@ -1,6 +1,15 @@
 # Changelog
 All notable changes to this project will be documented here.
 
+## [Unreleased]
+
+SRD content only.
+
+- **Data.** This public repository now ships only SRD content: the eight SRD patrons, thirteen talents, and the matching bestiary, wiki and patron-rivalry entries, plus the bot's own rules, NPC and spell files. Regions, adventures and their documents, religions, factions, terrestrial organisations, `data/regions.js` and `data/world/` are removed. The data is no longer synced from fates-edge-docs; `data/README.md` explains what belongs here.
+- **Travel.** The named Worked Itineraries (`!gm travel itineraries`, `!gm travel itinerary`) are removed, and the built-in Ace omens are generic only; a region file can carry its own `ace_effects`. `!gm travel to` works with whatever region files are installed.
+- **Startup.** Missing `data/regions/` or `data/factions/` is reported as "none installed" rather than as an error. `data/world/` is created at runtime and ignored by git.
+- **Tests.** Region tests use invented fixtures in `tests/fixtures/data/`; the adventure-manifest checks skip when no adventures are installed.
+
 ## [4.19.1] - 2026-11-26
 
 - Release packaging: the source tarball is written outside the directory it archives (tar failed with "file changed as we read it", so 4.19.0 produced no release). Same code as 4.19.0.

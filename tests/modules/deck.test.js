@@ -1,17 +1,22 @@
 const test = require('node:test');
 const assert = require('node:assert');
+const path = require('node:path');
+// The public bot ships SRD content only, with no region files; tests read
+// invented regions from tests/fixtures/data instead. The modules resolve
+// data/ against the working directory, so switch to the fixture root first.
+process.chdir(path.join(__dirname, '..', 'fixtures'));
 const deck = require('../../modules/deck.js');
 
 // ============================================================
 // transformRegionData() -- not exported directly, so exercised
-// indirectly via loadRegionData() against the real generator-schema
-// region fixtures in data/regions/ (same shape TEST_TODO.md describes:
+// indirectly via loadRegionData() against the invented generator-schema
+// region fixtures in tests/fixtures/data/regions/ (same shape TEST_TODO.md describes:
 // overview/places/people_and_factions/complications/rewards).
 // ============================================================
 
 test('loadRegionData transforms generator-schema region JSON into the flat {spades,hearts,clubs,diamonds} shape', async () => {
-  const region = await deck.loadRegionData('acasia');
-  assert.ok(region, 'acasia region should load');
+  const region = await deck.loadRegionData('example_vale');
+  assert.ok(region, 'example_vale region should load');
   assert.strictEqual(typeof region.spades, 'object');
   assert.strictEqual(typeof region.hearts, 'object');
   assert.strictEqual(typeof region.clubs, 'object');
@@ -48,7 +53,7 @@ test('getCardMeaningFromRegion - returns fallback text when rank is missing from
 });
 
 test('getCardMeaningFromRegion - returns real text for a known rank', async () => {
-  const region = await deck.loadRegionData('acasia');
+  const region = await deck.loadRegionData('example_vale');
   const rank = Object.keys(region.spades)[0];
   const meaning = deck.getCardMeaningFromRegion('Spades', rank, region);
   assert.strictEqual(meaning, region.spades[rank]);
@@ -58,10 +63,8 @@ test('getCardMeaningFromRegion - returns real text for a known rank', async () =
 // getAceEffect()
 // ============================================================
 
-test('getAceEffect - region-specific effect when regionId matches ACE_EFFECTS exactly', () => {
-  const effect = deck.getAceEffect('acasia', { rank: 'A' }, null);
-  assert.ok(effect);
-  assert.ok(deck.ACE_EFFECTS.acasia.some(e => e.text === effect.text));
+test('getAceEffect - only generic omens are built in; region omens come from region data', () => {
+  assert.deepStrictEqual(Object.keys(deck.ACE_EFFECTS), ['generic']);
 });
 
 test('getAceEffect - generic fallback when regionId has no match at all', () => {
@@ -70,18 +73,9 @@ test('getAceEffect - generic fallback when regionId has no match at all', () => 
   assert.ok(deck.ACE_EFFECTS.generic.some(e => e.text === effect.text));
 });
 
-test('getAceEffect - partial region-key match via regionKey.includes(key)', () => {
-  // "acasia_something_else" includes "acasia" as a substring, so it
-  // should match the acasia-specific effects rather than falling all
-  // the way back to generic.
-  const effect = deck.getAceEffect('acasia_something_else', { rank: 'A' }, null);
-  assert.ok(effect);
-  assert.ok(deck.ACE_EFFECTS.acasia.some(e => e.text === effect.text));
-});
-
 test('getAceEffect - regionData.ace_effects (from region JSON) takes priority over hardcoded ACE_EFFECTS', () => {
   const regionData = { ace_effects: [{ emoji: '🎯', text: 'Custom region-specific ace effect.' }] };
-  const effect = deck.getAceEffect('acasia', { rank: 'A' }, regionData);
+  const effect = deck.getAceEffect('example_vale', { rank: 'A' }, regionData);
   assert.strictEqual(effect.text, 'Custom region-specific ace effect.');
   assert.strictEqual(effect.emoji, '🎯');
 });

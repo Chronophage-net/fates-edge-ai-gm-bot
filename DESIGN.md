@@ -53,12 +53,12 @@ there's no local pointer file needed to know which save is current any more — 
 random-code endpoint (`POST/GET /api/rooms/:code/campaigns[/:code]`) still exists, but only for
 the explicit, opt-in manual share flow (`!gm upload` / `!gm load <code>`, `exportSnapshot()`/
 `importSnapshot()`), a deliberately different mechanism from automatic restart-survival
-persistence. Auto-saves now include the live adventure snapshot and its custom source content. The bot repo also
-carries its own local mirror of `data/adventures/*.json` plus `data/docs/adventures/*.html`, but
-that copy exists only so `adventure-context.js` can read `getAdventureDoc()`'s full prose text and
-the manifest for the LLM prompt — the module the server actually *loads and runs* always comes
-from the socket server's own `data/adventures/` (or `server/modules/`), independent of whatever
-the bot's local copy contains.
+persistence. Auto-saves now include the live adventure snapshot and its custom source content. The bot can
+also read a local `data/adventures/manifest.json` plus `data/docs/adventures/*.html`, so
+`adventure-context.js` can put an adventure's full prose text into the LLM prompt. This public
+repo ships SRD content only, so it ships none: an operator who owns the adventures installs them
+there. The module the server actually *loads and runs* always comes from the socket server's own
+`data/adventures/` (or `server/modules/`), independent of the bot's local files.
 
 What differs between the two adventure kinds is **`dynamicGrowth`**, a flag stamped onto the
 adventure state when it's created:

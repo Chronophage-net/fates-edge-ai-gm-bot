@@ -1,15 +1,15 @@
 // modules/travel.js
 /**
- * Travel module for the AI GM bot -- ports the Core Travel Procedure and
- * Worked Itineraries from the web client's Travel Planner
+ * Travel module for the AI GM bot -- ports the Core Travel Procedure
+ * from the web client's Travel Planner
  * (js/features/travel-planner/index.js) so the bot can narrate journeys
  * within a region and between adventures the same way the tabletop tool
  * does, using the same region decks everything else (deck.js, !gm region)
  * already reads from.
  *
  * Sourced from the Travel Reference chapter (fates_edge_amaranthine.tex /
- * fates_edge_amaranthine_condensed.tex) and the "Worked Itineraries" /
- * "Regional Routes" / "Gateway Control Points" sections of travel_guide.tex:
+ * fates_edge_amaranthine_condensed.tex) and the "Gateway Control Points"
+ * section of travel_guide.tex:
  *
  *   For each leg of a journey, draw one card per suit:
  *     Spade   (Place)    -- from the DESTINATION deck.
@@ -25,14 +25,6 @@
  *   J/Q/K -> 8, A -> 10); the highest card sets the leg's theme. The Ace
  *   of Clubs summons the Hollow; Theona's Ace of Spades and the
  *   Ways Between's Ace of Hearts are regional variants. Other Aces are omens.
- *
- * Named "Worked Itineraries" are scripted leg-by-leg (region ids match
- * data/regions/*.json filename stems, same as world-manager.js/deck.js
- * already use) straight from the sourcebook, since some legs draw
- * different suits from different regions entirely (e.g. the Coastal
- * Haul's first leg draws its Diamond from Kahfagia even though the leg's
- * destination is Ecktoria) -- richer than the generic policed/gateway
- * fallback can express on its own.
  */
 
 const deck = require('./deck.js');
@@ -60,52 +52,6 @@ const SUIT_UNIVERSAL_PROMPT = {
     clubs: 'A complication or threat. Who or what is the obstacle?',
     diamonds: 'A reward, token, or secret. What can be gained?'
 };
-
-// Named Worked Itineraries -- region ids are data/regions/*.json filename
-// stems (lowercase, underscores), consistent with world-manager.js's
-// getRegion()/listRegions() and deck.js's loadRegionData().
-const WORKED_ITINERARIES = [
-    {
-        key: 'coastal_haul',
-        name: 'West-to-East Coastal Haul',
-        description: 'Kahfagia -> Ecktoria -> Silkstrand (Acasia) -> Marcott (Vhasia) -> Fairport (Viterra).',
-        legs: [
-            { label: 'Kassamira -> Ecktoria', spade: 'ecktoria', heart: 'ecktoria', club: WILDS_REGION_ID, diamond: 'kahfagia', flavor: 'Aqueduct arcades; Coin-house factor; gale; convoy letter.' },
-            { label: 'Ecktoria -> Silkstrand', spade: 'acasia', heart: 'acasia', club: 'acasia', diamond: 'acasia', flavor: "Three-Queens Bridge; Dyers' Guildmistress; loom strike; Exchange pass." },
-            { label: 'Silkstrand -> Marcott', spade: 'vhasia', heart: 'vhasia', club: 'vhasia', diamond: 'vhasia', flavor: 'Pont-du-Tithe; Parlement clerk; coin rumor; letters patent.' },
-            { label: 'Marcott -> Fairport', spade: 'viterra', heart: 'viterra', club: 'linn', diamond: 'viterra', flavor: 'Fairport tideworks; shipwright; boom lifts; customs seal.' }
-        ]
-    },
-    {
-        key: 'acasia_mistlands',
-        name: 'Acasia -> Mistlands (Forgotten Pass + Under-Gate)',
-        description: 'Silkstrand (Acasia) -> Aeler Gate -> Mistlands.',
-        legs: [
-            { label: 'Silkstrand -> Aeler Gate', spade: 'aeler', heart: 'aeler', club: 'aeler', diamond: 'aeler', flavor: 'Avalanche gallery; Geometer; Engineer requisition; Underway Pass.' },
-            { label: 'Gate -> Mistlands', spade: 'mistlands', heart: 'mistlands', club: 'mistlands', diamond: 'mistlands', flavor: 'Bell-Line levee; Bell-warden; wraith crossing; Ward-salt.' }
-        ]
-    },
-    {
-        key: 'thin_shore_zakov_theona',
-        name: 'Thin Shore -> Zakov -> Theona (Corsair Jobs)',
-        description: 'A fast arc for crews running the misted coast into pirate politics and back into isle taboos.',
-        legs: [
-            { label: "Payden's Port -> Thin Shore (Shadow Corridor)", spade: 'valewood', heart: 'mistlands', club: 'mistlands', diamond: 'mistlands', flavor: 'Green lane / Unfound stile; Protectorate clerk; bell-line failure; Lantern Writ. Rule of 9s applies.' },
-            { label: 'Thin Shore Transit (toward Zakov)', spade: 'valewood', heart: 'valewood', club: 'valewood', diamond: 'valewood', flavor: 'Sea-mist arcade; Path-warden; Sweet wind; Way-cord (spending it negates one Sweet wind lie).' },
-            { label: 'Approach to Zakov (Roadstead & Booms)', spade: 'zakov', heart: 'zakov', club: 'zakov', diamond: 'zakov', flavor: 'Boomhouse or Red Wharf; Pilot-Matron or Night Magistrate; Boom Drop or Customs Sweep; Harbor-Green Chit or Pilot Token.' },
-            { label: 'Zakov -> Theona (Isles & Moot)', spade: 'theona', heart: 'theona', club: 'linn', diamond: 'theona', flavor: "Uncounted Bridge; Matron of Wells or Moot Envoy; fogfall raids; Moot Token. Taboo: don't count the steps aloud." }
-        ]
-    },
-    {
-        key: 'steppe_passage',
-        name: 'Steppe Passage: Black Banner Territory',
-        description: 'A dangerous journey through contested lands where three powers vie for control.',
-        legs: [
-            { label: 'Foedus Stone -> Black Banner Camp', spade: 'vilikari', heart: 'black_banners', club: WILDS_REGION_ID, diamond: 'black_banners', flavor: 'Wolf Road milepost or Foedus Stone; Clan Elder or War Captain; Rasputitsa or Remount Sickness; Safe-conduct or Remount Chit.' },
-            { label: 'Black Banner Camp -> Ykrul Territory', spade: 'ykrul', heart: 'ykrul', club: WILDS_REGION_ID, diamond: 'ykrul', flavor: "Winter camp ring or Khagan's way-station; Khatun of the Ring or Noyan envoy; Hostage protocol or Feud spark; Paiza tablet or Foedus seal." }
-        ]
-    }
-];
 
 // ============================================================
 // DECK HELPERS -- suit-locked, so a drawn card's suit and its
@@ -266,54 +212,6 @@ async function generateJourney(startId, destId, numLegs, { policed = false, gate
 }
 
 // ============================================================
-// WORKED ITINERARY JOURNEY
-// ============================================================
-
-async function generateItineraryJourney(itineraryKey) {
-    const itinerary = WORKED_ITINERARIES.find(it => it.key === itineraryKey);
-    if (!itinerary) return { error: `Unknown itinerary "${itineraryKey}".` };
-
-    const dataCache = new Map();
-    async function getData(id) {
-        if (!dataCache.has(id)) dataCache.set(id, await deck.loadRegionData(id));
-        return dataCache.get(id);
-    }
-
-    const suitDecks = makeSuitDecks();
-    const legs = [];
-    const aceEffects = [];
-
-    for (let i = 0; i < itinerary.legs.length; i++) {
-        const def = itinerary.legs[i];
-        const [spadeData, heartData, clubData, diamondData] = await Promise.all([
-            getData(def.spade), getData(def.heart), getData(def.club), getData(def.diamond)
-        ]);
-        if (!spadeData || !heartData || !clubData || !diamondData) {
-            return { error: `Could not load region data for "${def.label}".` };
-        }
-        const sources = {
-            spadeId: def.spade, heartId: def.heart, clubId: def.club, diamondId: def.diamond,
-            spadeData, heartData, clubData, diamondData,
-            legLabel: def.label, legFlavor: def.flavor
-        };
-        const leg = await generateLeg(suitDecks, sources, i);
-        legs.push(leg);
-        if (leg.aceEffect) aceEffects.push(leg.aceEffect);
-    }
-
-    return {
-        kind: 'itinerary',
-        itineraryKey: itinerary.key,
-        itineraryName: itinerary.name,
-        legs,
-        legTimers: legs.map(leg => leg.timerSegments),
-        aceEffects,
-        startId: itinerary.legs[0].spade,
-        destId: itinerary.legs[itinerary.legs.length - 1].spade
-    };
-}
-
-// ============================================================
 // THE TRAVELER'S SPREAD -- Tulkani three-card journey reading
 // ============================================================
 
@@ -381,28 +279,12 @@ function logJourneyToSession(context, journey, summaryText, { updateRegion = nul
     }
 }
 
-function formatItineraryList() {
-    const lines = WORKED_ITINERARIES.map((it, i) => `${i + 1}. **${it.name}** (${it.legs.length} legs) — ${it.description}`);
-    return `🗒️ **Worked Itineraries:**\n${lines.join('\n')}\n\nRun one with \`!gm travel itinerary <number or name>\`.`;
-}
-
-function resolveItinerary(arg) {
-    if (!arg) return null;
-    const n = parseInt(arg, 10);
-    if (!isNaN(n) && n >= 1 && n <= WORKED_ITINERARIES.length) return WORKED_ITINERARIES[n - 1];
-    const lower = arg.toLowerCase().replace(/\s+/g, '_');
-    return WORKED_ITINERARIES.find(it => it.key === lower || it.name.toLowerCase().includes(arg.toLowerCase())) || null;
-}
-
 /**
  * !gm travel                         - usage + current settings
  * !gm travel to <region> [legs]      - freeform journey from the current
  *                                       scene region to <region>
  * !gm travel policed on|off          - toggle strongly-policed route
  * !gm travel gateway <region|clear>  - set/clear the gateway authority
- * !gm travel itineraries             - list Worked Itineraries
- * !gm travel itinerary <n|name>      - run a named Worked Itinerary,
- *                                       arriving at its final region
  * !gm travel spread [region]         - draw the Traveler's Spread
  * !gm travel history                 - last journeys this campaign
  */
@@ -425,8 +307,6 @@ async function handleTravelCommand(sender, args, context) {
             `\`!gm travel to <region> [legs]\` — freeform journey (Core Travel Procedure)\n` +
             `\`!gm travel policed on|off\` — toggle strongly-policed route\n` +
             `\`!gm travel gateway <region|clear>\` — set the gateway authority region\n` +
-            `\`!gm travel itineraries\` — list named Worked Itineraries\n` +
-            `\`!gm travel itinerary <n|name>\` — run a Worked Itinerary\n` +
             `\`!gm travel spread [region]\` — draw the Traveler's Spread\n` +
             `\`!gm travel history\` — recent journeys`;
     }
@@ -490,32 +370,6 @@ async function handleTravelCommand(sender, args, context) {
         return summary + `\n\n📍 Arrived — region set to **${journey.destName}**.`;
     }
 
-    // ─── Worked Itineraries ─────────────────────────────────────
-    if (sub === 'itineraries') {
-        return formatItineraryList();
-    }
-
-    if (sub === 'itinerary') {
-        const itinerary = resolveItinerary(args.slice(1).join(' '));
-        if (!itinerary) return `❌ Unknown itinerary. ${formatItineraryList()}`;
-
-        const journey = await generateItineraryJourney(itinerary.key);
-        if (journey.error) return `❌ ${journey.error}`;
-
-        const header = `🗒️ **Worked Itinerary: ${journey.itineraryName}** (${journey.legs.length} legs; separate leg timers: ${journey.legTimers.join(' / ')} segments)`;
-        const body = journey.legs.map(formatLeg).join('\n');
-        const destData = orchestrator.world.getRegion(journey.destId);
-        const destName = displayRegionName(journey.destId, destData);
-
-        pushHistory(orchestrator, { kind: 'itinerary', name: journey.itineraryName, legs: journey.legs.length });
-        logJourneyToSession(context, journey,
-            `The party follows the "${journey.itineraryName}" itinerary and arrives in ${destName}.${journey.aceEffects.length ? ' A regional Ace omen appeared along the way.' : ''}`,
-            { updateRegion: journey.destId });
-        await saveCampaign();
-
-        return `${header}\nKeep one route motif across legs; vary the pressure and the kind of Actor from scene to scene.\n\n${body}\n📍 Arrived — region set to **${destName}**.`;
-    }
-
     // ─── Traveler's Spread ──────────────────────────────────────
     if (sub === 'spread') {
         const regionArg = args.slice(1).join(' ');
@@ -538,13 +392,11 @@ async function handleTravelCommand(sender, args, context) {
         if (travelState.history.length === 0) return '📜 No journeys yet.';
         return '📜 **Recent Journeys:**\n' + travelState.history.map(h => {
             const when = new Date(h.timestamp).toLocaleString();
-            return h.kind === 'itinerary'
-                ? `- [${when}] Itinerary: ${h.name} (${h.legs} legs)`
-                : `- [${when}] ${h.from} → ${h.to} (${h.legs} legs)`;
+            return `- [${when}] ${h.from} → ${h.to} (${h.legs} legs)`;
         }).join('\n');
     }
 
-    return 'Usage: !gm travel [to <region> [legs] | policed on|off | gateway <region>|clear | itineraries | itinerary <n|name> | spread [region] | history]';
+    return 'Usage: !gm travel [to <region> [legs] | policed on|off | gateway <region>|clear | spread [region] | history]';
 }
 
 // ============================================================
@@ -552,10 +404,8 @@ async function handleTravelCommand(sender, args, context) {
 // ============================================================
 
 module.exports = {
-    WORKED_ITINERARIES,
     WILDS_REGION_ID,
     generateJourney,
-    generateItineraryJourney,
     generateTravelersSpread,
     handleTravelCommand,
     getTimerSizeFromRank,

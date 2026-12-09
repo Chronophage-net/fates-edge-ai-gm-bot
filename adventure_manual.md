@@ -416,7 +416,7 @@ Wipe an entire schema's legacy entry.
 ## FILES
 
 - **`fates-edge-socket-server/data/adventures/*.json`** – the actual adventure module files the server loads and runs (`ADVENTURES_DIR` in `server/adventure.js`). This is on the **server**, not the bot.
-- `data/adventures/manifest.json` (bot-local) – maps module ids to their full-text doc HTML for `adventure-context.js`'s `getAdventureDoc()`; doesn't drive what the server can load.
+- `data/adventures/manifest.json` (bot-local, optional) – maps module ids to their full-text doc HTML in `data/docs/adventures/` for `adventure-context.js`'s `getAdventureDoc()`; doesn't drive what the server can load. The public bot ships SRD content only, so neither exists until you install adventures you own.
 - `campaigns/{ROOM}_code.txt` (bot-local) – **not** adventure content — the bot's own auto-save short-code pointer for `!gm upload`/`!gm load <code>` session persistence (`world-manager.js`'s `CampaignManager`).
 - `server/adventure.js` – Server-side adventure engine.
 - `modules/adventure-director.js`, `modules/adventure-context.js` – Bot integration.

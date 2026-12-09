@@ -172,7 +172,10 @@ class WorldManager {
             }
             console.log(`Loaded ${Object.keys(this.regions).length} regions.`);
         } catch (e) {
-            console.warn('Could not load region data:', e.message);
+            // The public bot ships SRD content only: no region files until an
+            // operator installs some.
+            if (e.code === 'ENOENT') console.log('No region data installed (data/regions).');
+            else console.warn('Could not load region data:', e.message);
         }
 
         // --- Load individual factions from data/factions ---
@@ -197,7 +200,8 @@ class WorldManager {
             }
             console.log(`Loaded ${Object.keys(this.factions).length} factions (from data/factions).`);
         } catch (e) {
-            console.warn('Could not load faction data:', e.message);
+            if (e.code === 'ENOENT') console.log('No faction data installed (data/factions).');
+            else console.warn('Could not load faction data:', e.message);
         }
 
         // --- Load individual patrons from data/patrons ---

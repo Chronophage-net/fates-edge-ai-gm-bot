@@ -62,61 +62,6 @@ const ACE_EFFECTS = {
     { emoji: '🕸️', text: 'A spider web glistens in the corner, its threads forming a pattern you almost recognize.' },
     { emoji: '🗝️', text: 'A key falls from an empty pocket. It unlocks a door you haven\'t found yet.' },
   ],
-  acasia: [
-    { emoji: '🌿', text: 'The Curse stirs. A crossroads behind you now leads to a place you have already been.' },
-    { emoji: '🪦', text: 'A broken milestone weeps rust. The empire\'s ghost is counting.' },
-    { emoji: '🔥', text: 'A free company\'s banner flickers in the distance, its colors changed.' }
-  ],
-  ecktoria: [
-    { emoji: '🏛️', text: 'A statue turns its head to watch you. The marble is warm.' },
-    { emoji: '⚜️', text: 'A seal appears on your documents that you did not stamp. The Vigil is watching.' },
-    { emoji: '🔥', text: 'The Everflame burns blue. A forgotten precedent surfaces.' }
-  ],
-  vhasia: [
-    { emoji: '☀️', text: 'The sun fractures. You see a reflection of Lence in every mirror.' },
-    { emoji: '🗡️', text: 'A knight\'s gorget unbuckles on its own. Chivalry is a weight.' },
-    { emoji: '👑', text: 'A crown sits on a throne that was empty a moment ago. The claimant is watching.' }
-  ],
-  viterra: [
-    { emoji: '🌳', text: 'A hedge grows where no hedge was before. The boundary has moved.' },
-    { emoji: '⚖️', text: 'A legal duel is declared in your name. You have one hour to prepare.' },
-    { emoji: '🛡️', text: 'The Queen\'s Justiciar passes by. She does not see you—yet.' }
-  ],
-  ykrul: [
-    { emoji: '🐺', text: 'A wolf howls in the distance. The steppe is counting its debts.' },
-    { emoji: '🌾', text: 'A white squall approaches. The wind carries the names of the dead.' },
-    { emoji: '⚔️', text: 'A hostage string is cut. A feud rekindles.' }
-  ],
-  valewood: [
-    { emoji: '🌲', text: 'A star-road phases into existence. The forest remembers.' },
-    { emoji: '🍃', text: 'A leaf falls upward, pointing to a hidden threshold.' },
-    { emoji: '👑', text: 'The Hazel Queen\'s laughter echoes through the trees.' }
-  ],
-  aelinnel: [
-    { emoji: '🔮', text: 'A geas forms on your tongue. Choose your next words carefully.' },
-    { emoji: '🌿', text: 'The Green Gate opens at the wrong hour. Roads rewire.' },
-    { emoji: '🕊️', text: 'A fae courtier offers a gift. Accepting may cost more than you know.' }
-  ],
-  aelaerem: [
-    { emoji: '🍎', text: 'A ninth cup appears on the table, though no one remembers pouring it.' },
-    { emoji: '🐦', text: 'The watch-geese fall silent. Someone is coming.' },
-    { emoji: '🌾', text: 'The scarecrow turns to face you. It knows your name.' }
-  ],
-  aeler: [
-    { emoji: '⛏️', text: 'The mountain shifts. A knock in threes echoes from the deep.' },
-    { emoji: '🕯️', text: 'A lamplighter\'s wick fails for no reason. The dark is listening.' },
-    { emoji: '🌬️', text: 'The air grows thin. Count your breaths, or the pressure will count them for you.' }
-  ],
-  zakov: [
-    { emoji: '🌊', text: 'The tide turns early. The reef is hungry.' },
-    { emoji: '💎', text: 'A crystalline shard glows in the dark. The Reaping stirs.' },
-    { emoji: '🏴‍☠️', text: 'The Salt Prince raises the levy. Every ship pays.' }
-  ],
-  kahfagia: [
-    { emoji: '🔦', text: 'A beacon gutters. The Admiralty has changed the channel.' },
-    { emoji: '🕸️', text: 'A silk thread appears on your rigging. The Spider is watching.' },
-    { emoji: '🌊', text: 'The tide turns twice in one day. The sea is unsettled.' }
-  ]
 };
 
 // ============================================================

@@ -10,14 +10,17 @@ const path = require('path');
 
 const DATA = path.resolve(__dirname, '..', '..', 'data');
 const MANIFEST = path.join(DATA, 'adventures', 'manifest.json');
+// The public bot ships no adventures (SRD content only); these checks apply
+// once an operator installs some.
+const skip = !fs.existsSync(MANIFEST) && 'no adventures installed';
 
-test('adventure manifest is keyed by adventure id, not a stem list', () => {
+test('adventure manifest is keyed by adventure id, not a stem list', { skip }, () => {
     const manifest = JSON.parse(fs.readFileSync(MANIFEST, 'utf-8'));
     assert.ok(manifest && typeof manifest === 'object' && !Array.isArray(manifest),
         'manifest.json must be an object keyed by adventure id');
 });
 
-test('every adventure has a manifest entry whose documents exist', () => {
+test('every adventure has a manifest entry whose documents exist', { skip }, () => {
     const manifest = JSON.parse(fs.readFileSync(MANIFEST, 'utf-8'));
     const ids = fs.readdirSync(path.join(DATA, 'adventures'))
         .filter(f => f.endsWith('.json') && f !== 'manifest.json')
