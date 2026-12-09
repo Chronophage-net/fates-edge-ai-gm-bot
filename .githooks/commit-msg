@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+"""Remove Claude co-author trailers from the pending commit message."""
+import re
+import sys
+from pathlib import Path
+
+message_path = Path(sys.argv[1])
+message = message_path.read_bytes()
+pattern = re.compile(
+    rb"^[ \t]*Co[- ]Authored[- ]By[ \t]*:[^\r\n]*\bClaude\b[^\r\n]*(?:\r?\n|$)"
+    rb"|^[ \t]*Co[- ]Authored[ \t]+By[ \t]+Claude\b[^\r\n]*(?:\r?\n|$)",
+    re.IGNORECASE | re.MULTILINE,
+)
+cleaned = pattern.sub(b"", message)
+# Keep a single blank line between the message and its ending newline.
+cleaned = re.sub(rb"\n{3,}", b"\n\n", cleaned).rstrip(b"\n") + b"\n"
+if cleaned != message:
+    message_path.write_bytes(cleaned)
